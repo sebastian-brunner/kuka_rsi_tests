@@ -7,7 +7,8 @@ UDP_PORT = 59152
 BUFFER_SIZE = 4096
 
 # Relative joint angle correction per cycle (degrees)
-RELATIVE_JOINT_ANGLE = 0.0005
+RELATIVE_JOINT_ANGLE = 0.005
+MAX_JOINT_ANGLE = 10.0  # Maximum correction limit (degrees)
 
 
 def parse_rsi_data(data: bytes) -> dict:
@@ -37,8 +38,8 @@ def parse_rsi_data(data: bytes) -> dict:
 
 def create_rsi_response(cycle_count: int, ipoc: int) -> bytes:
     """Create a KUKA RSI response XML with relative joint corrections."""
-    # Calculate correction: cycle_count * relative_joint_angle
-    correction = cycle_count * RELATIVE_JOINT_ANGLE
+    # Calculate correction: cycle_count * relative_joint_angle, clamped to max
+    correction = min(cycle_count * RELATIVE_JOINT_ANGLE, MAX_JOINT_ANGLE)
     
     # Build the RSI response according to KUKA RSI format
     # The response uses AK (Axis Korrektur) tags for joint corrections (relative offsets)
