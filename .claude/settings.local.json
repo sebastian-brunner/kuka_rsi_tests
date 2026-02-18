@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"C:\\\\dev\\\\kuka_rsi_tests\" status)",
+      "Bash(git -C \"C:\\\\dev\\\\kuka_rsi_tests\" remote -v)",
+      "Bash(git -C \"C:\\\\dev\\\\kuka_rsi_tests\" log --oneline -5)"
+    ]
+  }
+}
